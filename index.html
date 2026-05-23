@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Batik Benang Raja — Kediri</title>
+
+  <!-- ============================================================
+    SECTION: HEAD / KEPALA
+    Di sinilah kita memuat semua resource eksternal:
+    - Tailwind CSS untuk styling
+    - Google Fonts untuk tipografi
+    - Iconify untuk ikon-ikon
+    - Motion One untuk animasi
+    ============================================================ -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.min.js"></script>
+
+  <!-- Tailwind Config: Mengatur font dan warna kustom -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'google-sans-flex': ['"Google Sans Flex"', 'sans-serif'],
+            'poppins': ['"Poppins"', 'sans-serif'],
+            'inter': ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ============================================================
+      CUSTOM CSS
+      Di sini kita menulis style yang tidak bisa dilakukan
+      hanya dengan class Tailwind, seperti animasi kustom.
+      ============================================================ */
+
+    /* Smooth scrolling saat klik link navigasi */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Animasi fade-in dari bawah */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animasi fade-in dari kiri */
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Animasi fade-in dari kanan */
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Animasi scale-up untuk kartu */
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Class yang bisa ditambahkan ke elemen untuk animasi */
+    .animate-fade-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    .animate-fade-left {
+      animation: fadeInLeft 0.8s ease-out forwards;
+    }
+    .animate-fade-right {
+      animation: fadeInRight 0.8s ease-out forwards;
+    }
+    .animate-scale-in {
+      animation: scaleIn 0.6s ease-out forwards;
+    }
+
+    /* Delay animasi agar muncul bertahap */
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+
+    /* Elemen awalnya tersembunyi sebelum animasi */
+    .animate-on-scroll {
+      opacity: 0;
+    }
+
+    /* Gradient text untuk judul */
+    .gradient-text {
+      background: linear-gradient(135deg, #16A34A, #065F46);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Decorative blob di background */
+    .blob-decoration {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Divider batik pattern (garis dekoratif) */
+    .batik-divider {
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #16A34A, #065F46, #16A34A, transparent);
+      border-radius: 2px;
+    }
+
+    /* Hover effect untuk kartu produk */
+    .product-card:hover .product-image {
+      transform: scale(1.05);
+    }
+
+    /* Counter animation */
+    .counter-number {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+  <!-- ============================================================
+    SECTION 1: NAVIGASI (NAVBAR)
+    
+    Fungsi: Menu navigasi tetap di atas halaman.
+    - Logo di sebelah kiri
+    - Link menu di tengah
+    - Tombol CTA di kanan
+    - Responsive: hamburger menu di mobile
+    
+    Yang perlu dipelajari:
+    - fixed positioning (menempel di atas)
+    - z-index (urutan tumpukan)
+    - backdrop-blur (efek kaca buram)
+    - transition untuk animasi halus
+    ============================================================ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center transition-all duration-300" style="background: rgba(255,255,255,0.8); backdrop-filter: blur(12px);">
+    <div class="max-w-6xl mx-auto w-full px-6 sm:px-8 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+          <iconify-icon icon="lucide:crown" class="text-white text-sm"></iconify-icon>
+        </div>
+        <span class="font-google-sans-flex font-bold text-lg text-slate-900">Benang<span class="text-emerald-600">Raja</span></span>
+      </a>
+
+      <!-- Menu Desktop (tersembunyi di mobile) -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#tentang" class="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Tentang</a>
+        <a href="#keunggulan" class="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Keunggulan</a>
+        <a href="#koleksi" class="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Koleksi</a>
+        <a href="#proses" class="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Proses</a>
+        <a href="#testimoni" class="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Testimoni</a>
+        <a href="#kontak" class="text-sm text-slate-600 hover:text-emerald-600 transition-colors duration-200">Kontak</a>
+      </div>
+
+      <!-- Tombol CTA -->
+      <div class="hidden md:block">
+        <a href="#koleksi" class="inline-flex items-center gap-2 bg-emerald-600 text-white text-sm font-medium px-5 py-2 rounded-lg hover:bg-emerald-700 transition-colors duration-200">
+          Lihat Koleksi
+          <iconify-icon icon="lucide:arrow-right" class="text-xs"></iconify-icon>
+        </a>
+      </div>
+
+      <!-- Tombol Hamburger (mobile) -->
+      <button id="menu-toggle" class="md:hidden p-2 text-slate-600 hover:text-emerald-600 transition-colors">
+        <iconify-icon icon="lucide:menu" width="24"></iconify-icon>
+      </button>
+    </div>
+
+    <!-- Menu Mobile (tersembunyi default) -->
+    <div id="mobile-menu" class="absolute top-16 left-0 right-0 bg-white shadow-lg border-t border-slate-100 hidden md:hidden">
+      <div class="px-6 py-4 flex flex-col gap-3">
+        <a href="#tentang" class="text-sm text-slate-600 py-2 hover:text-emerald-600 transition-colors mobile-link">Tentang</a>
+        <a href="#keunggulan" class="text-sm text-slate-600 py-2 hover:text-emerald-600 transition-colors mobile-link">Keunggulan</a>
+        <a href="#koleksi" class="text-sm text-slate-600 py-2 hover:text-emerald-600 transition-colors mobile-link">Koleksi</a>
+        <a href="#proses" class="text-sm text-slate-600 py-2 hover:text-emerald-600 transition-colors mobile-link">Proses</a>
+        <a href="#testimoni" class="text-sm text-slate-600 py-2 hover:text-emerald-600 transition-colors mobile-link">Testimoni</a>
+        <a href="#kontak" class="text-sm text-slate-600 py-2 hover:text-emerald-600 transition-colors mobile-link">Kontak</a>
+        <a href="#koleksi" class="inline-flex items-center justify-center gap-2 bg-emerald-600 text-white text-sm font-medium px-5 py-2.5 rounded-lg mt-2 mobile-link">Lihat Koleksi</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+    SECTION 2: HERO
+    
+    Fungsi: Bagian pembuka yang memberikan kesan pertama.
+    - Judul besar yang menarik perhatian
+    - Deskripsi singkat toko
+    - Tombol CTA (Call To Action)
+    - Gambar pendukung
+    
+    Yang perlu dipelajari:
+    - Grid layout (2 kolom: teks & gambar)
+    - min-h-screen (tinggi minimal = layar penuh)
+    - Gradient overlay pada gambar
+    - Animasi masuk (fade in)
+    ============================================================ -->
+  <section id="hero" class="min-h-screen flex items-center pt-16 relative overflow-hidden">
+    <!-- Decorative blobs di background -->
+    <div class="blob-decoration w-96 h-96 bg-emerald-200 -top-20 -right-20" style="position:absolute;"></div>
+    <div class="blob-decoration w-72 h-72 bg-emerald-100 bottom-20 -left-20" style="position:absolute;"></div>
+
+    <div class="max-w-6xl mx-auto w-full px-6 sm:px-8 py-12 lg:py-20">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <!-- Kolom Kiri: Teks -->
+        <div class="order-2 lg:order-1">
+          <!-- Badge kecil di atas judul -->
+          <div class="animate-fade-up inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-full px-4 py-1.5 mb-6">
+            <span class="w-2 h-2 bg-emerald-500 rounded-full relative">
+              <span class="absolute inset-0 bg-emerald-400 rounded-full animate-ping"></span>
+            </span>
+            <span class="text-xs font-medium text-emerald-700 tracking-wide">Warisan 3 Generasi sejak 1965</span>
+          </div>
+
+          <!-- Judul Utama -->
+          <h1 class="animate-fade-up delay-100 font-google-sans-flex text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight mb-6">
+            Batik Tulis<br>
+            <span class="gradient-text">Benang Raja</span><br>
+            <span class="text-slate-400 font-normal text-3xl sm:text-4xl lg:text-5xl">Kediri</span>
+          </h1>
+
+          <!-- Deskripsi -->
+          <p class="animate-fade-up delay-200 text-base sm:text-lg text-slate-500 leading-relaxed mb-8 max-w-lg">
+            Keindahan motif khas Kediri yang ditenun dengan cinta dan warisan budaya. Setiap helai kain menyimpan cerita, setiap tetesan malam membekas menjadi seni.
+          </p>
+
+          <!-- Tombol CTA -->
+          <div class="animate-fade-up delay-300 flex flex-wrap gap-4">
+            <a href="#koleksi" class="inline-flex items-center gap-2 bg-emerald-600 text-white font-medium px-7 py-3 rounded-xl hover:bg-emerald-700 transition-all duration-200 shadow-lg hover:shadow-xl">
+              Jelajahi Koleksi
+              <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+            </a>
+            <a href="#proses" class="inline-flex items-center gap-2 bg-white text-slate-700 font-medium px-7 py-3 rounded-xl border border-slate-200 hover:border-emerald-300 hover:text-emerald-600 transition-all duration-200">
+              <iconify-icon icon="lucide:play-circle"></iconify-icon>
+              Lihat Proses
+            </a>
+          </div>
+
+          <!-- Statistik kecil -->
+          <div class="animate-fade-up delay-400 flex gap-8 mt-10 pt-8 border-t border-slate-200">
+            <div>
+              <p class="font-google-sans-flex text-2xl font-bold text-slate-900 counter-number">58+</p>
+              <p class="text-xs text-slate-500">Tahun Pengalaman</p>
+            </div>
+            <div>
+              <p class="font-google-sans-flex text-2xl font-bold text-slate-900 counter-number">200+</p>
+              <p class="text-xs text-slate-500">Motif Eksklusif</p>
+            </div>
+            <div>
+              <p class="font-google-sans-flex text-2xl font-bold text-slate-900 counter-number">5K+</p>
+              <p class="text-xs text-slate-500">Pelanggan Puas</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Gambar -->
+        <div class="order-1 lg:order-2 relative">
+          <div class="animate-fade-right delay-200 relative">
+            <!-- Gambar utama -->
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+              <img src="toko.png" alt="Batik Benang Raja Kediri" class="w-full h-80 sm:h-96 lg:h-[500px] object-cover">
+              <!-- Gradient overlay di bawah gambar -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+              <!-- Label di atas gambar -->
+              <div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur-sm rounded-xl px-4 py-3 shadow-lg">
+                <p class="text-xs font-medium text-emerald-600">🏆 Toko Batik Terbaik</p>
+                <p class="text-xs text-slate-500">Kota Kediri 2024</p>
+              </div>
+            </div>
+
+            <!-- Kartu dekoratif kecil -->
+            <div class="absolute -bottom-4 -left-4 bg-emerald-600 text-white rounded-xl px-4 py-3 shadow-lg hidden sm:block">
+              <div class="flex items-center gap-2">
+                <iconify-icon icon="lucide:hand-metal" width="20"></iconify-icon>
+                <div>
+                  <p class="text-xs font-semibold">100% Batik Tulis</p>
+                  <p class="text-[10px] opacity-80">Bukan cap atau printing</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    SECTION 3: TENTANG KAMI
+    
+    Fungsi: Menjelaskan identitas dan sejarah toko.
+    - Cerita asal-usul toko
+    - Gambar pendukung
+    - Nilai-nilai toko
+    
+    Yang perlu dipelajari:
+    - Grid 2 kolom dengan offset (gambar lebih ke atas)
+    - List dengan ikon centang
+    - Penggunaan <span> untuk highlight teks
+    ============================================================ -->
+  <section id="tentang" class="py-20 lg:py-28 relative">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <!-- Kolom Kiri: Gambar -->
+        <div class="relative">
+          <div class="rounded-2xl overflow-hidden shadow-xl">
+            <img src="btk.png" alt="Workshop Batik Benang Raja" class="w-full h-80 sm:h-[420px] object-cover">
+          </div>
+          <!-- Kartu dekoratif -->
+          <div class="absolute -bottom-6 -right-6 bg-white rounded-xl p-4 shadow-xl border border-slate-100 hidden sm:block">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-emerald-50 rounded-lg flex items-center justify-center">
+                <iconify-icon icon="lucide:award" class="text-emerald-600 text-xl"></iconify-icon>
+              </div>
+              <div>
+                <p class="font-semibold text-sm">Sertifikasi</p>
+                <p class="text-xs text-slate-500">Batik Tulis Asli Indonesia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Teks -->
+        <div>
+          <p class="text-xs font-medium text-emerald-600 tracking-widest uppercase mb-3">Tentang Kami</p>
+          <h2 class="font-google-sans-flex text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6">
+            Warisan Budaya<br>di Ujung <span class="gradient-text">Canting</span>
+          </h2>
+          <p class="text-slate-500 leading-relaxed mb-6">
+            Batik Benang Raja lahir dari tangan-tangan terampil pengrajin Kediri yang telah mewarisi keahlian batik tulis selama tiga generasi. Bermula dari rumah sederhana di pinggir Sungai Brantas pada tahun 1965, kini Benang Raja telah menjadi ikon batik tulis berkualitas di Jawa Timur.
+          </p>
+          <p class="text-slate-500 leading-relaxed mb-8">
+            Kami percaya bahwa batik bukan sekadar kain — ia adalah <span class="text-slate-900 font-medium">lukisan kehidupan</span>, <span class="text-slate-900 font-medium">penyimpan sejarah</span>, dan <span class="text-slate-900 font-medium">jembatan budaya</span> antar generasi. Setiap motif yang kami buat memiliki kisah dan filosofi yang dalam.
+          </p>
+
+          <!-- Daftar nilai -->
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <iconify-icon icon="lucide:check" class="text-emerald-600 text-xs"></iconify-icon>
+              </div>
+              <p class="text-sm text-slate-600">Diproduksi langsung oleh 45+ pengrajin lokal Kediri</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <iconify-icon icon="lucide:check" class="text-emerald-600 text-xs"></iconify-icon>
+              </div>
+              <p class="text-sm text-slate-600">Menggunakan bahan kain premium katun primisima & sutra</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-5 h-5 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <iconify-icon icon="lucide:check" class="text-emerald-600 text-xs"></iconify-icon>
+              </div>
+              <p class="text-sm text-slate-600">Proses pembuatan 2-4 minggu per kain untuk detail sempurna</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    SECTION 4: KEUNGGULAN
+    
+    Fungsi: Menjelaskan mengapa Batik Benang Raja berbeda
+    dari toko batik lainnya.
+    - 6 kartu keunggulan dengan ikon
+    - Grid 3 kolom (responsive)
+    
+    Yang perlu dipelajari:
+    - Grid layout responsive (1→2→3 kolom)
+    - Hover effect pada kartu (shadow, border-color)
+    - Ikon dengan Iconify
+    - Transition & duration
+    ============================================================ -->
+  <section id="keunggulan" class="py-20 lg:py-28 bg-white relative">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8">
+
+      <!-- Header section -->
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs font-medium text-emerald-600 tracking-widest uppercase mb-3">Mengapa Kami Berbeda</p>
+        <h2 class="font-google-sans-flex text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-5">
+          Keunggulan Batik<br><span class="gradient-text">Benang Raja</span>
+        </h2>
+        <p class="text-slate-500 leading-relaxed">
+          Bukan sekadar menjual kain, kami menjaga tradisi dan kualitas yang menjadikan setiap helai batik Benang Raja layak menjadi pusaka.
+        </p>
+      </div>
+
+      <!-- Grid kartu keunggulan -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Kartu 1: Batik Tulis Murni -->
+        <div class="group bg-slate-50 border border-slate-200 rounded-xl p-6 hover:border-emerald-300 hover:shadow-lg transition-all duration-300">
+          <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors duration-300">
+            <iconify-icon icon="lucide:pen-tool" class="text-emerald-600 text-xl group-hover:text-white transition-colors duration-300"></iconify-icon>
+          </div>
+          <h3 class="font-google-sans-flex text-lg font-semibold mb-2">Batik Tulis Murni</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            Setiap kain dikerjakan tangan menggunakan canting — bukan batik cap atau printing. Hasilnya memiliki detail dan karakter yang tidak bisa ditiru mesin.
+          </p>
+        </div>
+
+        <!-- Kartu 2: Motif Eksklusif Kediri -->
+        <div class="group bg-slate-50 border border-slate-200 rounded-xl p-6 hover:border-emerald-300 hover:shadow-lg transition-all duration-300">
+          <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors duration-300">
+            <iconify-icon icon="lucide:mountain" class="text-emerald-600 text-xl group-hover:text-white transition-colors duration-300"></iconify-icon>
+          </div>
+          <h3 class="font-google-sans-flex text-lg font-semibold mb-2">Motif Eksklusif Kediri</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            Motif kami terinspirasi langsung dari kekayaan alam Kediri — Gunung Kelud, Sungai Brantas, dan cerita rakyat yang mengakar kuat.
+          </p>
+        </div>
+
+        <!-- Kartu 3: Pewarnaan Alami -->
+        <div class="group bg-slate-50 border border-slate-200 rounded-xl p-6 hover:border-emerald-300 hover:shadow-lg transition-all duration-300">
+          <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors duration-300">
+            <iconify-icon icon="lucide:leaf" class="text-emerald-600 text-xl group-hover:text-white transition-colors duration-300"></iconify-icon>
+          </div>
+          <h3 class="font-google-sans-flex text-lg font-semibold mb-2">Pewarnaan Alami</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            Menggunakan pewarna dari tumbuhan lokal: indigofera, mengkudu, kayu secang, dan kunyit. Ramah lingkungan dan aman untuk kulit.
+          </p>
+        </div>
+
+        <!-- Kartu 4: Pengrajin Berpengalaman -->
+        <div class="group bg-slate-50 border border-slate-200 rounded-xl p-6 hover:border-emerald-300 hover:shadow-lg transition-all duration-300">
+          <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors duration-300">
+            <iconify-icon icon="lucide:users" class="text-emerald-600 text-xl group-hover:text-white transition-colors duration-300"></iconify-icon>
+          </div>
+          <h3 class="font-google-sans-flex text-lg font-semibold mb-2">Pengrajin Berpengalaman</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            45+ pengrajin dengan pengalaman 15-40 tahun. Keahlian turun-temurun yang menjamin kualitas dan kerapian setiap titikan malam.
+          </p>
+        </div>
+
+        <!-- Kartu 5: Custom Motif -->
+        <div class="group bg-slate-50 border border-slate-200 rounded-xl p-6 hover:border-emerald-300 hover:shadow-lg transition-all duration-300">
+          <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors duration-300">
+            <iconify-icon icon="lucide:palette" class="text-emerald-600 text-xl group-hover:text-white transition-colors duration-300"></iconify-icon>
+          </div>
+          <h3 class="font-google-sans-flex text-lg font-semibold mb-2">Custom Motif</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            Ingin motif sendiri? Kami menerima pesanan khusus dengan motif dan warna sesuai keinginanmu. Cocok untuk seragam, souvenir, atau koleksi pribadi.
+          </p>
+        </div>
+
+        <!-- Kartu 6: Harga Terjangkau -->
+        <div class="group bg-slate-50 border border-slate-200 rounded-xl p-6 hover:border-emerald-300 hover:shadow-lg transition-all duration-300">
+          <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors duration-300">
+            <iconify-icon icon="lucide:badge-percent" class="text-emerald-600 text-xl group-hover:text-white transition-colors duration-300"></iconify-icon>
+          </div>
+          <h3 class="font-google-sans-flex text-lg font-semibold mb-2">Harga Terjangkau</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">
+            Produksi langsung dari pengrajin tanpa perantara. Kamu mendapat kualitas premium dengan harga yang lebih adil dan terjangkau.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    SECTION 5: KOLEKSI PRODUK
+    
+    Fungsi: Menampilkan produk-produk batik yang dijual.
+    - Grid 3 kolom
+    - Setiap kartu punya gambar, kategori, nama, harga
+    - Hover: gambar zoom perlahan
+    
+    Yang perlu dipelajari:
+    - overflow-hidden untuk container gambar
+    - group hover pada Tailwind
+    - Badge kategori di atas gambar
+    - Format harga Rupiah
+    ============================================================ -->
+  <section id="koleksi" class="py-20 lg:py-28 relative">
+    <!-- Background dekoratif -->
+    <div class="blob-decoration w-80 h-80 bg-emerald-100 top-40 -right-20" style="position:absolute;"></div>
+
+    <div class="max-w-6xl mx-auto px-6 sm:px-8">
+
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs font-medium text-emerald-600 tracking-widest uppercase mb-3">Koleksi Kami</p>
+        <h2 class="font-google-sans-flex text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-5">
+          Kain Batik <span class="gradient-text">Pilihan</span>
+        </h2>
+        <p class="text-slate-500 leading-relaxed">
+          Temukan motif yang mewakili dirimu. Setiap kain dikerjakan dengan detail dan cinta yang tak tergantikan.
+        </p>
+      </div>
+
+      <!-- Filter kategori -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12" id="filter-buttons">
+        <button data-filter="semua" class="filter-btn active-filter px-5 py-2 text-sm font-medium rounded-full border border-emerald-600 bg-emerald-600 text-white transition-all duration-200">Semua</button>
+        <button data-filter="kemeja" class="filter-btn px-5 py-2 text-sm font-medium rounded-full border border-slate-200 bg-white text-slate-600 hover:border-emerald-300 transition-all duration-200">Kemeja</button>
+        <button data-filter="kain" class="filter-btn px-5 py-2 text-sm font-medium rounded-full border border-slate-200 bg-white text-slate-600 hover:border-emerald-300 transition-all duration-200">Kain Panjang</button>
+        <button data-filter="selendang" class="filter-btn px-5 py-2 text-sm font-medium rounded-full border border-slate-200 bg-white text-slate-600 hover:border-emerald-300 transition-all duration-200">Selendang</button>
+        <button data-filter="sarung" class="filter-btn px-5 py-2 text-sm font-medium rounded-full border border-slate-200 bg-white text-slate-600 hover:border-emerald-300 transition-all duration-200">Sarung</button>
+      </div>
+
+      <!-- Grid produk -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="product-grid">
+
+        <!-- Produk 1 -->
+        <div class="product-card group bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-200 transition-all duration-300" data-category="kain">
+          <div class="relative overflow-hidden">
+            <img src="btk (2).png" alt="Batik Trikot Kasawung" class="product-image w-full h-56 object-cover transition-transform duration-500">
+            <div class="absolute top-3 left-3">
+              <span class="bg-emerald-600 text-white text-[10px] font-medium px-2.5 py-1 rounded-full">Best Seller</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <p class="text-xs text-emerald-600 font-medium mb-1">Kain Panjang</p>
+            <h3 class="font-semibold text-base mb-1">Batik Trikot Kasawung</h3>
+            <p class="text-xs text-slate-400 mb-3">Menjadi motif langka karena butuh keahlian tinggi untuk memadukan pola fauna (ayam) dengan pola geometris (Trikot).
+              </p>
+            <div class="flex items-center justify-between">
+              <p class="font-google-sans-flex font-bold text-lg text-emerald-700">Rp 99.900-Rp 129.900</p>
+              <button class="w-9 h-9 bg-emerald-50 rounded-lg flex items-center justify-center hover:bg-emerald-600 hover:text-white text-emerald-600 transition-all duration-200">
+                <iconify-icon icon="lucide:shopping-bag" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk 2 -->
+        <div class="product-card group bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-200 transition-all duration-300" data-category="kemeja">
+          <div class="relative overflow-hidden">
+            <img src="kebaya.png" alt="Kebaya Janggan Motif Jacquard" class="product-image w-full h-56 object-cover transition-transform duration-500">
+            <div class="absolute top-3 left-3">
+              <span class="bg-amber-500 text-white text-[10px] font-medium px-2.5 py-1 rounded-full">Baru</span>
+            </div>
+          </div>
+          <div class="p-5">
+            <p class="text-xs text-emerald-600 font-medium mb-1">Kebaya</p>
+            <h3 class="font-semibold text-base mb-1">Kebaya Janggan Motif Jacquard</h3>
+            <p class="text-xs text-slate-400 mb-3">Melambangkan ketegasan, kesantunan, dan kewibawaan perempuan.</p>
+            <div class="flex items-center justify-between">
+              <p class="font-google-sans-flex font-bold text-lg text-emerald-700">Rp 119.900
+              </p>
+              <button class="w-9 h-9 bg-emerald-50 rounded-lg flex items-center justify-center hover:bg-emerald-600 hover:text-white text-emerald-600 transition-all duration-200">
+                <iconify-icon icon="lucide:shopping-bag" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk 3 -->
+        <div class="product-card group bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-200 transition-all duration-300" data-category="selendang">
+          <div class="relative overflow-hidden">
+            <img src="kemeja.png" alt="Kemeja Cipratan Biru" class="product-image w-full h-56 object-cover transition-transform duration-500">
+          </div>
+          <div class="p-5">
+            <p class="text-xs text-emerald-600 font-medium mb-1">Kemeja</p>
+            <h3 class="font-semibold text-base mb-1">Kemeja Cipratan Biru</h3>
+            <p class="text-xs text-slate-400 mb-3">Elemen tradisional (Wayang) dipadukan dengan teknik kontemporer (Ciprat) untuk menciptakan busana yang tetap formal namun terlihat edgy dan muda.</p>
+            <div class="flex items-center justify-between">
+              <p class="font-google-sans-flex font-bold text-lg text-emerald-700">Rp 189.000</p>
+              <button class="w-9 h-9 bg-emerald-50 rounded-lg flex items-center justify-center hover:bg-emerald-600 hover:text-white text-emerald-600 transition-all duration-200">
+                <iconify-icon icon="lucide:shopping-bag" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk 4 -->
+        <div class="product-card group bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-200 transition-all duration-300" data-category="kain">
+          <div class="relative overflow-hidden">
+            <img src="batik g.png" alt="Batik Gelombang Raja" class="product-image w-full h-56 object-cover transition-transform duration-500">
+          </div>
+          <div class="p-5">
+            <p class="text-xs text-emerald-600 font-medium mb-1">Batik</p>
+            <h3 class="font-semibold text-base mb-1">Batik Gelombang Raja</h3>
+            <p class="text-xs text-slate-400 mb-3">Motif ini sering dipadukan dengan aksen geometris atau parang untuk memperkuat kesan wibawa.</p>
+            <div class="flex items-center justify-between">
+              <p class="font-google-sans-flex font-bold text-lg text-emerald-700">Rp 189.000</p>
+              <button class="w-9 h-9 bg-emerald-50 rounded-lg flex items-center justify-center hover:bg-emerald-600 hover:text-white text-emerald-600 transition-all duration-200">
+                <iconify-icon icon="lucide:shopping-bag" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk 5 -->
+        <div class="product-card group bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-200 transition-all duration-300" data-category="sarung">
+          <div class="relative overflow-hidden">
+            <img src="kebaya b.png" alt="Kebaya Brukat Janggan" class="product-image w-full h-56 object-cover transition-transform duration-500">
+          </div>
+          <div class="p-5">
+            <p class="text-xs text-emerald-600 font-medium mb-1">Kebaya</p>
+            <h3 class="font-semibold text-base mb-1">Kebaya Brukat Janggan</h3>
+            <p class="text-xs text-slate-400 mb-3">Kebaya janggan klasik yang memadukan siluet tradisional keraton dengan kemewahan kain brukat (lace).</p>
+            <div class="flex items-center justify-between">
+              <p class="font-google-sans-flex font-bold text-lg text-emerald-700">Rp 109.900</p>
+              <button class="w-9 h-9 bg-emerald-50 rounded-lg flex items-center justify-center hover:bg-emerald-600 hover:text-white text-emerald-600 transition-all duration-200">
+                <iconify-icon icon="lucide:shopping-bag" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk 6 -->
+        <div class="product-card group bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-emerald-200 transition-all duration-300" data-category="kemeja">
+          <div class="relative overflow-hidden">
+            <img src="batik s.png" alt="Batik Santoso Biru" class="product-image w-full h-56 object-cover transition-transform duration-500">
+          </div>
+          <div class="p-5">
+            <p class="text-xs text-emerald-600 font-medium mb-1">Kemeja Batik</p>
+            <h3 class="font-semibold text-base mb-1">Batik santoso biru</h3>
+            <p class="text-xs text-slate-400 mb-3">Menggunakan perpaduan motif geometris (seperti parang atau ceplok) yang dimodifikasi dengan elemen flora (buketan) agar terlihat lebih dinamis dan tidak kaku.</p>
+            <div class="flex items-center justify-between">
+              <p class="font-google-sans-flex font-bold text-lg text-emerald-700">Rp 89.000</p>
+              <button class="w-9 h-9 bg-emerald-50 rounded-lg flex items-center justify-center hover:bg-emerald-600 hover:text-white text-emerald-600 transition-all duration-200">
+                <iconify-icon icon="lucide:shopping-bag" width="16"></iconify-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    SECTION 6: PROSES PEMBUATAN BATIK
+    
+    Fungsi: Menunjukkan proses pembuatan batik tulis
+    dari awal sampai jadi, agar pelanggan menghargai
+    nilai dari setiap kain.
+    
+    - Timeline vertikal dengan 5 langkah
+    - Setiap langkah punya ikon, judul, deskripsi
+    
+    Yang perlu dipelajari:
+    - Timeline dengan garis vertikal (border-left)
+    - Posisi relatif & absolut untuk dot indicator
+    - Alternating layout kiri-kanan (opsional)
+    ============================================================ -->
+  <section id="proses" class="py-20 lg:py-28 bg-slate-900 text-white relative overflow-hidden">
+    <!-- Background dekoratif -->
+    <div class="blob-decoration w-96 h-96 bg-emerald-900 -top-20 -left-20" style="position:absolute; opacity:0.3;"></div>
+    <div class="blob-decoration w-72 h-72 bg-emerald-800 bottom-10 right-10" style="position:absolute; opacity:0.2;"></div>
+
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 relative z-10">
+
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs font-medium text-emerald-400 tracking-widest uppercase mb-3">Proses Pembuatan</p>
+        <h2 class="font-google-sans-flex text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-5">
+          Dari Canting ke <span class="text-emerald-400">Karya Seni</span>
+        </h2>
+        <p class="text-slate-400 leading-relaxed">
+          Setiap kain batik tulis Benang Raja melewati proses panjang yang penuh kesabaran dan ketelitian. Inilah yang membuatnya begitu berharga.
+        </p>
+      </div>
+
+      <!-- Timeline proses -->
+      <div class="max-w-3xl mx-auto relative">
+        <!-- Garis vertikal -->
+        <div class="absolute left-6 sm:left-8 top-0 bottom-0 w-px bg-slate-700"></div>
+
+        <!-- Langkah 1 -->
+        <div class="relative pl-16 sm:pl-20 pb-12">
+          <div class="absolute left-3.5 sm:left-5.5 top-1 w-5 h-5 bg-emerald-500 rounded-full border-4 border-slate-900 z-10"></div>
+          <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 bg-emerald-600/20 rounded-lg flex items-center justify-center">
+                <iconify-icon icon="lucide:pen-tool" class="text-emerald-400 text-lg"></iconify-icon>
+              </div>
+              <div>
+                <h3 class="font-semibold">Mola (Menggambar Pola)</h3>
+                <p class="text-xs text-emerald-400">Langkah 1 dari 5</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Pola motif digambar langsung di atas kain putih menggunakan pensil. Ini adalah tahap kreatif di mana pengrajin menuangkan imajinasi dan filosofi ke dalam desain.
+            </p>
+          </div>
+        </div>
+
+        <!-- Langkah 2 -->
+        <div class="relative pl-16 sm:pl-20 pb-12">
+          <div class="absolute left-3.5 sm:left-5.5 top-1 w-5 h-5 bg-emerald-500 rounded-full border-4 border-slate-900 z-10"></div>
+          <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 bg-emerald-600/20 rounded-lg flex items-center justify-center">
+                <iconify-icon icon="lucide:flame" class="text-emerald-400 text-lg"></iconify-icon>
+              </div>
+              <div>
+                <h3 class="font-semibold">Nglowong (Membatik dengan Malam)</h3>
+                <p class="text-xs text-emerald-400">Langkah 2 dari 5</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Malam (lilin batik) dipanaskan lalu diambil menggunakan canting, kemudian dituangkan mengikuti pola yang sudah digambar. Bagian yang diberi malam akan resisten terhadap pewarna.
+            </p>
+          </div>
+        </div>
+
+        <!-- Langkah 3 -->
+        <div class="relative pl-16 sm:pl-20 pb-12">
+          <div class="absolute left-3.5 sm:left-5.5 top-1 w-5 h-5 bg-emerald-500 rounded-full border-4 border-slate-900 z-10"></div>
+          <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 bg-emerald-600/20 rounded-lg flex items-center justify-center">
+                <iconify-icon icon="lucide:droplets" class="text-emerald-400 text-lg"></iconify-icon>
+              </div>
+              <div>
+                <h3 class="font-semibold">Nyelup (Mewarnai)</h3>
+                <p class="text-xs text-emerald-400">Langkah 3 dari 5</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Kain dicelupkan ke dalam pewarna alami berkali-kali hingga warnanya meresap sempurna. Proses ini bisa memakan waktu berhari-hari untuk mendapatkan kedalaman warna yang diinginkan.
+            </p>
+          </div>
+        </div>
+
+        <!-- Langkah 4 -->
+        <div class="relative pl-16 sm:pl-20 pb-12">
+          <div class="absolute left-3.5 sm:left-5.5 top-1 w-5 h-5 bg-emerald-500 rounded-full border-4 border-slate-900 z-10"></div>
+          <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 bg-emerald-600/20 rounded-lg flex items-center justify-center">
+                <iconify-icon icon="lucide:sun" class="text-emerald-400 text-lg"></iconify-icon>
+              </div>
+              <div>
+                <h3 class="font-semibold">Nglorod (Menghilangkan Malam)</h3>
+                <p class="text-xs text-emerald-400">Langkah 4 dari 5</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Kain direbus dalam air panas agar malam lepas dan terangkat. Di sinilah motif batik yang tertutup malam mulai terlihat — momen magis di mana karya terungkap.
+            </p>
+          </div>
+        </div>
+
+        <!-- Langkah 5 -->
+        <div class="relative pl-16 sm:pl-20">
+          <div class="absolute left-3.5 sm:left-5.5 top-1 w-5 h-5 bg-emerald-500 rounded-full border-4 border-slate-900 z-10"></div>
+          <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 bg-emerald-600/20 rounded-lg flex items-center justify-center">
+                <iconify-icon icon="lucide:sparkles" class="text-emerald-400 text-lg"></iconify-icon>
+              </div>
+              <div>
+                <h3 class="font-semibold">Finishing & Kualitas Check</h3>
+                <p class="text-xs text-emerald-400">Langkah 5 dari 5</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Kain dicuci bersih, dikeringkan, dan diperiksa satu per satu. Hanya kain yang lulus quality control ketat yang boleh menyandang label Benang Raja.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    SECTION 7: TESTIMONI PELANGGAN
+    
+    Fungsi: Menampilkan ulasan dari pelanggan nyata
+    untuk membangun kepercayaan.
+    
+    - 3 kartu testimoni
+    - Rating bintang
+    - Foto, nama, dan asal pelanggan
+    
+    Yang perlu dipelajari:
+    - Flexbox untuk layout kartu
+    - Komponen rating bintang
+    - Kutipan/blockquote styling
+    ============================================================ -->
+  <section id="testimoni" class="py-20 lg:py-28 relative">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8">
+
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs font-medium text-emerald-600 tracking-widest uppercase mb-3">Testimoni</p>
+        <h2 class="font-google-sans-flex text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-5">
+          Kata <span class="gradient-text">Pelanggan</span> Kami
+        </h2>
+        <p class="text-slate-500 leading-relaxed">
+          Kepercayaan pelanggan adalah batu sandaran kami. Inilah pengalaman mereka bersama Batik Benang Raja.
+        </p>
+      </div>
+
+      <!-- Grid testimoni -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Testimoni 1 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-lg transition-all duration-300">
+          <!-- Bintang -->
+          <div class="flex gap-1 mb-4">
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5 italic">
+            "Saya sudah belanja batik di banyak tempat, tapi kualitas Benang Raja benar-benar di atas rata-rata. Motifnya detail, warnanya natural, dan bahannya sangat nyaman dipakai sehari-hari."
+          </p>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+              <span class="text-sm font-semibold text-emerald-700">RA</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">Rina Agustina</p>
+              <p class="text-xs text-slate-400">Kediri, Jawa Timur</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni 2 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-lg transition-all duration-300">
+          <div class="flex gap-1 mb-4">
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5 italic">
+            "Saya pesan custom motif untuk seragam kantor dan hasilnya luar biasa. Tim Benang Raja sangat sabar mendengarkan keinginan kami dan prosesnya transparan dari awal sampai akhir."
+          </p>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+              <span class="text-sm font-semibold text-emerald-700">BP</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">Budi Prasetyo</p>
+              <p class="text-xs text-slate-400">Surabaya, Jawa Timur</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni 3 -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6 hover:shadow-lg transition-all duration-300">
+          <div class="flex gap-1 mb-4">
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+            <iconify-icon icon="lucide:star" class="text-amber-400 text-sm" style="fill: #fbbf24;"></iconify-icon>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5 italic">
+            "Sebagai kolektor batik, saya sangat mengapresiasi pewarnaan alami Benang Raja. Warnanya semakin indah seiring waktu, tidak pudar seperti batik pewarna kimia. Truly a masterpiece!"
+          </p>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+              <span class="text-sm font-semibold text-emerald-700">DW</span>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">Dewi Wulandari</p>
+              <p class="text-xs text-slate-400">Jakarta, DKI Jakarta</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    SECTION 8: CTA (CALL TO ACTION)
+    
+    Fungsi: Mengajak pengunjung bertindak — menghubungi toko,
+    mengunjungi, atau memesan.
+    
+    - Background hijau gelap
+    - Teks mengajak
+    - Tombol kontak
+    
+    Yang perlu dipelajari:
+    - Full-width section dengan background
+    - Text centering
+    - Flex untuk tombol-tombol
+    ============================================================ -->
+  <section class="py-20 lg:py-28 relative overflow-hidden" style="background: linear-gradient(135deg, #065F46, #064E3B, #022c22);">
+    <div class="blob-decoration w-80 h-80 bg-emerald-500 -top-20 -right-20" style="position:absolute; opacity:0.15;"></div>
+
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6">
+          <iconify-icon icon="lucide:map-pin" class="text-emerald-300 text-xs"></iconify-icon>
+          <span class="text-xs font-medium text-emerald-200">Kediri, Jawa Timur</span>
+        </div>
+
+        <h2 class="font-google-sans-flex text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5">
+          Miliki Batik Tulis<br>Berkualitas <span class="text-emerald-300">Puaska</span>
+        </h2>
+        <p class="text-slate-300 leading-relaxed mb-8">
+          Kunjungi toko kami di Kediri atau hubungi kami untuk pemesanan. Setiap kain yang kamu bawa pulang adalah warisan budaya yang tak ternilai.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="#kontak" class="inline-flex items-center gap-2 bg-white text-emerald-800 font-medium px-7 py-3 rounded-xl hover:bg-slate-100 transition-all duration-200 shadow-lg">
+            <iconify-icon icon="lucide:message-circle"></iconify-icon>
+            Hubungi Kami
+          </a>
+          <a href="https://wa.me/6281234567890" target="_blank" class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white font-medium px-7 py-3 rounded-xl hover:bg-white/20 transition-all duration-200">
+            <iconify-icon icon="lucide:phone"></iconify-icon>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    SECTION 9: KONTAK & LOKASI
+    
+    Fungsi: Menampilkan informasi kontak dan peta lokasi.
+    - Alamat, telepon, email, jam operasional
+    - Peta Google Maps embed
+    - Grid 2 kolom
+    
+    Yang perlu dipelajari:
+    - iframe untuk embed Google Maps
+    - List informasi dengan ikon
+    - Grid layout
+    ============================================================ -->
+  <section id="kontak" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8">
+
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <p class="text-xs font-medium text-emerald-600 tracking-widest uppercase mb-3">Kontak & Lokasi</p>
+        <h2 class="font-google-sans-flex text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-5">
+          Temukan <span class="gradient-text">Kami</span>
+        </h2>
+        <p class="text-slate-500 leading-relaxed">
+          Kami selalu senang menerima kunjungan. Datang dan lihat langsung proses pembuatan batik tulis kami!
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12">
+
+        <!-- Kolom Kiri: Info Kontak -->
+        <div class="space-y-6">
+          <!-- Alamat -->
+          <div class="flex items-start gap-4 p-5 bg-slate-50 rounded-xl border border-slate-100">
+            <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
+              <iconify-icon icon="lucide:map-pin" class="text-emerald-600"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm mb-1">Alamat Toko</h4>
+              <p class="text-sm text-slate-500">Jl. Hasanudin No.29, Dandangan, Kec. Kota, Kota Kediri, Jawa Timur 64129</p>
+            </div>
+          </div>
+
+          <!-- Telepon -->
+          <div class="flex items-start gap-4 p-5 bg-slate-50 rounded-xl border border-slate-100">
+            <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
+              <iconify-icon icon="lucide:phone" class="text-emerald-600"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm mb-1">Telepon / WhatsApp</h4>
+              <p class="text-sm text-slate-500">+62 812-3456-7890</p>
+              <p class="text-xs text-slate-400 mt-1">Respon cepat di jam operasional</p>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="flex items-start gap-4 p-5 bg-slate-50 rounded-xl border border-slate-100">
+            <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
+              <iconify-icon icon="lucide:mail" class="text-emerald-600"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm mb-1">Email</h4>
+              <p class="text-sm text-slate-500">info@batikbenangraja.co.id</p>
+            </div>
+          </div>
+
+          <!-- Jam Operasional -->
+          <div class="flex items-start gap-4 p-5 bg-slate-50 rounded-xl border border-slate-100">
+            <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
+              <iconify-icon icon="lucide:clock" class="text-emerald-600"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="font-semibold text-sm mb-1">Jam Operasional</h4>
+              <p class="text-sm text-slate-500">Senin - Minggu: 09.00 - 21.30 WIB</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Peta -->
+        <div class="rounded-xl overflow-hidden shadow-lg border border-slate-200 h-80 lg:h-auto">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d73287.1195700011!2d112.00516773461715!3d-7.83876176250265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e78573fe544a375%3A0x3ef2c35266dc90c9!2sBatik%20Benang%20Raja!5e1!3m2!1sid!2sid!4v1778902250351!5m2!1sid!2sid"
+            width="600"
+            height="450"
+            style="border:0; min-height: 320px;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+    SECTION 10: FOOTER
+    
+    Fungsi: Bagian bawah halaman yang berisi:
+    - Logo & deskripsi singkat
+    - Link navigasi cepat
+    - Link sosial media
+    - Copyright
+    
+    Yang perlu dipelajari:
+    - Grid footer multi-kolom
+    - Ikon sosial media
+    - Border-top sebagai pemisah
+    - hover effect pada link
+    ============================================================ -->
+  <footer class="bg-slate-900 text-white pt-16 pb-8">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8">
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+        <!-- Kolom 1: Logo & Deskripsi -->
+        <div class="lg:col-span-1">
+          <a href="#" class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
+              <iconify-icon icon="lucide:crown" class="text-white text-sm"></iconify-icon>
+            </div>
+            <span class="font-google-sans-flex font-bold text-lg">Benang<span class="text-emerald-400">Raja</span></span>
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+            Toko batik tulis asli Kediri yang menjaga warisan budaya Indonesia sejak 1965.
+          </p>
+          <!-- Sosial Media -->
+          <div class="flex gap-3">
+            <a href="#" class="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center text-slate-400 hover:bg-emerald-600 hover:text-white transition-all duration-200">
+              <iconify-icon icon="lucide:instagram" width="16"></iconify-icon>
+            </a>
+            <a href="#" class="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center text-slate-400 hover:bg-emerald-600 hover:text-white transition-all duration-200">
+              <iconify-icon icon="lucide:facebook" width="16"></iconify-icon>
+            </a>
+            <a href="#" class="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center text-slate-400 hover:bg-emerald-600 hover:text-white transition-all duration-200">
+              <iconify-icon icon="lucide:youtube" width="16"></iconify-icon>
+            </a>
+            <a href="#" class="w-9 h-9 bg-slate-800 rounded-lg flex items-center justify-center text-slate-400 hover:bg-emerald-600 hover:text-white transition-all duration-200">
+              <iconify-icon icon="lucide:twitter" width="16"></iconify-icon>
+            </a>
+          </div>
+        </div>
+
+        <!-- Kolom 2: Navigasi -->
+        <div>
+          <h4 class="font-semibold text-sm mb-4">Navigasi</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#tentang" class="text-sm text-slate-400 hover:text-emerald-400 transition-colors">Tentang Kami</a></li>
+            <li><a href="#keunggulan" class="text-sm text-slate-400 hover:text-emerald-400 transition-colors">Keunggulan</a></li>
+            <li><a href="#koleksi" class="text-sm text-slate-400 hover:text-emerald-400 transition-colors">Koleksi</a></li>
+            <li><a href="#proses" class="text-sm text-slate-400 hover:text-emerald-400 transition-colors">Proses Pembuatan</a></li>
+            <li><a href="#testimoni" class="text-sm text-slate-400 hover:text-emerald-400 transition-colors">Testimoni</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Kategori -->
+        <div>
+          <h4 class="font-semibold text-sm mb-4">Kategori Produk</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#" class="text-sm text-slate-400 hover:text-emerald-400 transition-colors">Kain Panjang Batik</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-emerald-400 transition-colors">Kemeja Batik</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-emerald-400 transition-colors">Selendang Batik</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-emerald-400 transition-colors">Sarung Batik</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-emerald-400 transition-colors">Custom Pesanan</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 4: Kontak -->
+        <div>
+          <h4 class="font-semibold text-sm mb-4">Kontak</h4>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-2">
+              <iconify-icon icon="lucide:map-pin" class="text-emerald-400 text-xs mt-1 flex-shrink-0"></iconify-icon>
+              <span class="text-sm text-slate-400">Jl. Pattimura No. 45, Kediri</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <iconify-icon icon="lucide:phone" class="text-emerald-400 text-xs flex-shrink-0"></iconify-icon>
+              <span class="text-sm text-slate-400">+62 812-3456-7890</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <iconify-icon icon="lucide:mail" class="text-emerald-400 text-xs flex-shrink-0"></iconify-icon>
+              <span class="text-sm text-slate-400">info@batikbenangraja.co.id</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Divider & Copyright -->
+      <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-slate-500">&copy; 2024 Batik Benang Raja Kediri. Semua hak dilindungi.</p>
+        <p class="text-xs text-slate-600">Dibuat dengan <iconify-icon icon="lucide:heart" class="text-red-400 text-[10px] inline"></iconify-icon> untuk budaya Indonesia</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+    SECTION: JAVASCRIPT
+    
+    Di sini kita menulis kode JavaScript untuk:
+    1. Toggle menu mobile (hamburger)
+    2. Navbar berubah saat scroll
+    3. Filter produk di koleksi
+    4. Animasi scroll (fade in)
+    5. Toast notification
+    
+    Yang perlu dipelajari:
+    - Event listener (click, scroll)
+    - DOM manipulation
+    - Class toggle
+    - setTimeout
+    ============================================================ -->
+  <script>
+    // ==========================================
+    // 1. TOGGLE MENU MOBILE
+    // ==========================================
+    // Ketika tombol hamburger diklik, menu mobile
+    // akan muncul/hilang (toggle)
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Tutup menu mobile saat link diklik
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+
+    // ==========================================
+    // 2. NAVBAR BERUBAH SAAT SCROLL
+    // ==========================================
+    // Saat user scroll ke bawah, navbar akan
+    // mendapat shadow dan background lebih solid
+
+    const navbar = document.getElementById('navbar');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)';
+        navbar.style.background = 'rgba(255,255,255,0.95)';
+      } else {
+        navbar.style.boxShadow = 'none';
+        navbar.style.background = 'rgba(255,255,255,0.8)';
+      }
+    });
+
+
+    // ==========================================
+    // 3. FILTER PRODUK
+    // ==========================================
+    // Tombol filter akan menyembunyikan/menampilkan
+    // kartu produk berdasarkan kategori
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Ambil kategori dari data-filter
+        const filter = button.dataset.filter;
+
+        // Update tampilan tombol aktif
+        filterButtons.forEach(btn => {
+          btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+          btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+        });
+        button.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+        button.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+
+        // Filter produk
+        productCards.forEach(card => {
+          if (filter === 'semua' || card.dataset.category === filter) {
+            card.style.display = 'block';
+            card.style.animation = 'scaleIn 0.4s ease-out forwards';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+
+    // ==========================================
+    // 4. ANIMASI SCROLL (FADE IN)
+    // ==========================================
+    // Elemen akan muncul dengan animasi saat
+    // masuk ke viewport (area layar yang terlihat)
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.15
+    };
+
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-up');
+          scrollObserver.unobserve(entry.target); // Hanya animasi sekali
+        }
+      });
+    }, observerOptions);
+
+    // Tambahkan class animate-on-scroll ke elemen yang ingin dianimasi
+    document.querySelectorAll('#tentang, #keunggulan .group, #koleksi .product-card, #testimoni .bg-white').forEach(el => {
+      el.classList.add('animate-on-scroll');
+      scrollObserver.observe(el);
+    });
+
+
+    // ==========================================
+    // 5. TOAST NOTIFICATION
+    // ==========================================
+    // Menampilkan notifikasi kecil saat tombol
+    // belanja diklik (pengganti alert)
+
+    function showToast(message) {
+      // Buat elemen toast
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-6 right-6 bg-emerald-600 text-white px-5 py-3 rounded-xl shadow-xl z-50 flex items-center gap-2 text-sm font-medium';
+      toast.style.animation = 'fadeInUp 0.4s ease-out forwards';
+      toast.innerHTML = `
+        <iconify-icon icon="lucide:check-circle" class="text-lg"></iconify-icon>
+        <span>${message}</span>
+      `;
+
+      document.body.appendChild(toast);
+
+      // Hilangkan setelah 3 detik
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease-out';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Tambahkan event ke tombol belanja
+    document.querySelectorAll('.product-card button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        showToast('Ditambahkan ke keranjang!');
+      });
+    });
+  </script>
+
+</body>
+</html>
